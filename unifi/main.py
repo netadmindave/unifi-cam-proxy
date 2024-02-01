@@ -36,32 +36,12 @@ def parse_args():
     parser.add_argument("--host", "-H", required=True, help="NVR ip address and port")
     parser.add_argument("--nvr-username", required=False, help="NVR username")
     parser.add_argument("--nvr-password", required=False, help="NVR password")
-    parser.add_argument(
-        "--cert",
-        "-c",
-        required=True,
-        default="client.pem",
-        help="Client certificate path",
-    )
-    parser.add_argument(
-        "--token", "-t", required=False, default=None, help="Adoption token"
-    )
+    parser.add_argument("--cert", "-c", required=True, default="client.pem", help="Client certificate path",)
+    parser.add_argument("--token", "-t", required=False, default=None, help="Adoption token")
     parser.add_argument("--mac", "-m", default="AABBCCDDEEFF", help="MAC address")
-    parser.add_argument(
-        "--ip",
-        "-i",
-        default="192.168.1.10",
-        help="IP address of camera (only used to display in UI)",
-    )
-    parser.add_argument(
-        "--name",
-        "-n",
-        default="unifi-cam-proxy",
-        help="Name of camera (only works for UFV)",
-    )
-    parser.add_argument(
-        "--model",
-        default="UVC G3",
+    parser.add_argument("--ip", "-i", default="192.168.1.10", help="IP address of camera (only used to display in UI)")
+    parser.add_argument("--name", "-n", default="unifi-cam-proxy", help="Name of camera (only works for UFV)")
+    parser.add_argument("--model", default="UVC G3",
         choices=[
             "UVC",
             "UVC AI 360",
@@ -93,24 +73,11 @@ def parse_args():
             "UVC G5 Pro",
             "AFi VC",
             "Vision Pro",
-        ],
-        help="Hardware model to identify as",
-    )
-    parser.add_argument(
-        "--fw-version",
-        "-f",
-        default="UVC.S2L.v4.23.8.67.0eba6e3.200526.1046",
-        help="Firmware version to initiate connection with",
-    )
-    parser.add_argument(
-        "--verbose", "-v", action="store_true", help="increase output verbosity"
-    )
+        ], help="Hardware model to identify as")
+    parser.add_argument("--fw-version", "-f", default="UVC.S2L.v4.23.8.67.0eba6e3.200526.1046", help="Firmware version to initiate connection with")
+    parser.add_argument("--verbose", "-v", action="store_true", help="increase output verbosity")
 
-    sp = parser.add_subparsers(
-        help="Camera implementations",
-        dest="impl",
-        required=True,
-    )
+    sp = parser.add_subparsers(help="Camera implementations", dest="impl", required=True)
     for name, impl in CAMS.items():
         subparser = sp.add_parser(name)
         impl.add_parser(subparser)
